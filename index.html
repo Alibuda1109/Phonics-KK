@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibuda School 英文自然發音｜KK 音標 × 自然發音互動學習系統</title>
+<style>
+  :root {
+    --bg: #fdfbf7;
+    --surface: #ffffff;
+    --surface-sub: #fffbeb;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #fde68a;
+    --primary: #d97706;
+    --primary-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    --accent-soft: #fef3c7;
+    --accent-text: #92400e;
+    --shadow: 0 4px 14px rgba(180, 83, 9, 0.08);
+    --radius: 16px;
+  }
+
+  body.theme-adult {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --primary: #0284c7;
+    --primary-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    --accent-soft: #e0f2fe;
+    --accent-text: #075985;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  }
+
+  body.theme-advanced {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-sub: #0f172a;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #818cf8;
+    --primary-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --accent-soft: #312e81;
+    --accent-text: #c7d2fe;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    padding: 12px 16px;
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary-grad);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .cloud-badge {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+
+  .nav-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-tabs {
+    display: flex;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: var(--primary-grad);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .search-box {
+    position: relative;
+  }
+  .search-box input {
+    padding: 7px 28px 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 0.85rem;
+    width: 185px;
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+  }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: none;
+  }
+
+  .speed-toggle {
+    display: flex;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .speed-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .speed-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+
+  .admin-btn {
+    border: 1px solid var(--border);
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 7px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .admin-btn:hover { opacity: 0.88; }
+
+  /* Main Container */
+  main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* Category Filter Pills */
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .cat-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-pill.active {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--primary);
+  }
+  .mode-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-cat {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .check-toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-toggle-btn.open {
+    background: #ef4444;
+    color: #fff;
+    border-color: #ef4444;
+  }
+
+  /* Unified Main KK + Phonics Button */
+  .unified-btn {
+    position: relative;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    background: var(--primary-grad);
+    color: #ffffff;
+    padding: 16px 14px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .unified-btn:active {
+    transform: scale(0.98);
+  }
+  .unified-kk {
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .unified-phonics {
+    font-size: 1.05rem;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+  .unified-hint {
+    font-size: 0.72rem;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+  .rec-dot {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+  }
+
+  .card-tip {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--surface-sub);
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+  }
+
+  /* Student Self-Check Drawer */
+  .student-drawer {
+    display: none;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .student-drawer.show {
+    display: flex;
+  }
+  .drawer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .s-btn {
+    flex: 1;
+    min-width: 82px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .s-btn.rec {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+  }
+  .s-btn.rec.recording {
+    background: #dc2626;
+    color: #ffffff;
+    animation: pulse 1s infinite;
+  }
+  .s-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vol-bar-wrap {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .vol-bar {
+    height: 100%;
+    width: 0%;
+    background: #ef4444;
+    transition: width 0.08s linear;
+  }
+
+  /* Example Words Grid */
+  .words-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .word-btn {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .word-btn:hover {
+    border-color: var(--primary);
+    background: var(--accent-soft);
+  }
+  .word-en {
+    font-size: 0.96rem;
+    font-weight: 800;
+  }
+  .word-en mark {
+    background: transparent;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .word-zh {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .word-rec-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+  .playing-ring {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
+  /* Modals & Admin Panel */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.show {
+    display: flex;
+  }
+  .modal-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .input-field {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+  .btn-primary {
+    background: var(--primary-grad);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: var(--surface-sub);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Admin Full View */
+  #admin-view {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  .admin-panel-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .admin-item-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-item-row:last-child { border-bottom: none; }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body class="theme-kids">
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Alibuda School 英文自然發音</h1>
+        </div>
+        <span id="cloud-status" class="cloud-badge" onclick="syncFromCloud(true)" title="點擊同步雲端最新音檔">⚪ 本機模式</span>
+      </div>
+
+      <div id="student-controls" class="nav-controls">
+        <div class="mode-tabs">
+          <button class="mode-btn active" id="tab-kids" onclick="switchMode('kids')">1. 初學兒童</button>
+          <button class="mode-btn" id="tab-adult" onclick="switchMode('adult')">2. 初學成人</button>
+          <button class="mode-btn" id="tab-advanced" onclick="switchMode('advanced')">3. 加強版</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="搜尋音標 / 字母 / 單字..." oninput="handleSearch(this.value)">
+          <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+
+        <div class="speed-toggle">
+          <button class="speed-btn active" id="spd-1" onclick="setSpeed(1.0)">正常 1.0x</button>
+          <button class="speed-btn" id="spd-065" onclick="setSpeed(0.65)">慢速 0.65x</button>
+        </div>
+
+        <button class="admin-btn" onclick="openPinModal()">⚙️ 教師後台</button>
+      </div>
+
+      <div id="admin-controls" class="nav-controls" style="display:none;">
+        <button class="btn-primary" onclick="exitAdmin()">← 返回學生學習介面</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 學生端主畫面 -->
+  <main id="student-view">
+    <div class="mode-banner" id="mode-banner">
+      <div id="mode-desc"><strong>1. 初學兒童模式</strong>：點擊中央大按鈕可同時掌握 KK 音標與自然發音讀法，點擊右上角「🎙️ 跟讀檢驗」可錄音比對！</div>
+      <div id="card-count" style="font-weight:700; color:var(--primary);">共 0 張學習卡</div>
+    </div>
+
+    <div class="cat-bar" id="cat-bar"></div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </main>
+
+  <!-- 教師後台管理與錄音室 -->
+  <section id="admin-view">
+    <div class="admin-panel-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.2rem; font-weight:800;">☁️ Supabase 雲端即時同步設定</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);">填入 Supabase 專案資訊並建立公開儲存桶 <code>phonics-audio</code>，錄音與編輯將自動同步至所有學生裝置。</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="changeAdminPin()">🔑 修改後台密碼</button>
+          <button class="btn-primary" onclick="saveSupabaseConfig()">💾 儲存並連線同步</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+        <div>
+          <label style="font-size:0.8rem; font-weight:700;">Project URL</label>
+          <input type="text" id="sb-url" class="input-field" placeholder="https://xxxx.supabase.co">
+        </div>
+        <div>
+          <label style="font-size:0.8rem; font-weight:700;">Anon Public Key</label>
+          <input type="password" id="sb-key" class="input-field" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6...">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="mode-btn active" id="atab-rec" onclick="switchAdminTab('rec')">🎙️ 錄音與雲端同步</button>
+      <button class="mode-btn" id="atab-edit" onclick="switchAdminTab('edit')">📝 編輯卡片內容</button>
+    </div>
+
+    <!-- 後台分頁 1：錄音與批次上傳 -->
+    <div id="admin-tab-rec" class="admin-panel-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-weight:800;">真人發音錄製列表</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">支援直接麥克風錄音，或批次上傳命名為 <code>音檔鍵值.mp3/.wav</code>（例如 <code>ph_a_short.mp3</code>、<code>word_cat.mp3</code>）的檔案。</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="admin-mode-filter" class="input-field" style="margin-top:0; width:auto;" onchange="renderAdminList()">
+            <option value="kids">1. 初學兒童</option>
+            <option value="adult">2. 初學成人</option>
+            <option value="advanced">3. 加強版</option>
+          </select>
+          <label class="btn-secondary" style="cursor:pointer;">
+            📂 批次上傳音檔
+            <input type="file" accept="audio/*" multiple style="display:none;" onchange="handleBulkUpload(event)">
+          </label>
+        </div>
+      </div>
+      <div id="admin-rec-list"></div>
+    </div>
+
+    <!-- 後台分頁 2：編輯卡片口型與例字 -->
+    <div id="admin-tab-edit" class="admin-panel-box" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-weight:800;">編輯卡片口型提示與例字</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">修改後點擊「儲存卡片變更」，將自動保存並同步至雲端清單。</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <select id="admin-edit-filter" class="input-field" style="margin-top:0; width:auto;" onchange="renderAdminEditList()">
+            <option value="kids">1. 初學兒童</option>
+            <option value="adult">2. 初學成人</option>
+            <option value="advanced">3. 加強版</option>
+          </select>
+          <button class="btn-primary" onclick="saveCardEdits()">☁️ 儲存並同步全部修改</button>
+        </div>
+      </div>
+      <div id="admin-edit-list"></div>
+    </div>
+  </section>
+
+  <!-- 密碼驗證視窗 -->
+  <div class="modal-backdrop" id="pin-modal">
+    <div class="modal-card">
+      <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">🔒 教師後台驗證</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">請輸入管理員密碼（預設密碼：<code>alibuda888</code>）</p>
+      <input type="password" id="pin-input" class="input-field" placeholder="輸入後台密碼..." onkeydown="if(event.key==='Enter') verifyPin()">
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button class="btn-secondary" onclick="closePinModal()">取消</button>
+        <button class="btn-primary" onclick="verifyPin()">進入後台</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息 Toast -->
+  <div id="toast"></div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. 雲端預設設定 (若在此填入 URL 與 KEY，所有學生開啟網頁將自動連線無需設定)
+ * ============================================================================
+ */
+const DEFAULT_SUPABASE_CONFIG = {
+  url: "", // 例如: "https://your-project-id.supabase.co"
+  key: "", // 例如: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+  bucket: "phonics-audio"
+};
+
+/**
+ * ============================================================================
+ * 2. 完整課程資料庫 (涵蓋：初學兒童、初學成人、加強版)
+ * ============================================================================
+ */
+const DEFAULT_CURRICULUM = [
+  // ================= 1. 初學兒童 (Kids) =================
+  // 短母音
+  { id: "k_a_s", mode: "kids", cat: "短母音", kk: "[æ]", phonics: "短母音 a", audioKey: "ph_a_short", synth: "vowel_ae", speakText: "aah", tip: "嘴巴張大像咬蘋果，舌尖抵下齒齦", words: [
+    { en: "cat", hl: "a", zh: "🐱 貓咪" }, { en: "apple", hl: "a", zh: "🍎 蘋果" }, { en: "hat", hl: "a", zh: "🎩 帽子" }, { en: "bag", hl: "a", zh: "🎒 書包" }
+  ]},
+  { id: "k_e_s", mode: "kids", cat: "短母音", kk: "[ɛ]", phonics: "短母音 e", audioKey: "ph_e_short", synth: "vowel_eh", speakText: "eh", tip: "嘴角微向兩側拉開，約一指寬", words: [
+    { en: "egg", hl: "e", zh: "🥚 雞蛋" }, { en: "bed", hl: "e", zh: "🛏️ 床鋪" }, { en: "pen", hl: "e", zh: "🖊️ 原子筆" }, { en: "red", hl: "e", zh: "🔴 紅色" }
+  ]},
+  { id: "k_i_s", mode: "kids", cat: "短母音", kk: "[ɪ]", phonics: "短母音 i", audioKey: "ph_i_short", synth: "vowel_ih", speakText: "ih", tip: "嘴唇微開放鬆，短促有力發出聲音", words: [
+    { en: "pig", hl: "i", zh: "🐷 小豬" }, { en: "fish", hl: "i", zh: "🐟 魚兒" }, { en: "milk", hl: "i", zh: "🥛 牛奶" }, { en: "six", hl: "i", zh: "6️⃣ 數字六" }
+  ]},
+  { id: "k_o_s", mode: "kids", cat: "短母音", kk: "[ɑ]", phonics: "短母音 o", audioKey: "ph_o_short", synth: "vowel_ah", speakText: "ah", tip: "嘴巴上下張大呈圓形，像看牙醫張嘴", words: [
+    { en: "dog", hl: "o", zh: "🐶 小狗" }, { en: "fox", hl: "o", zh: "🦊 狐狸" }, { en: "box", hl: "o", zh: "📦 箱子" }, { en: "hot", hl: "o", zh: "🔥 炎熱" }
+  ]},
+  { id: "k_u_s", mode: "kids", cat: "短母音", kk: "[ʌ]", phonics: "短母音 u", audioKey: "ph_u_short", synth: "vowel_uh", speakText: "uh", tip: "自然放鬆張嘴，從喉嚨輕短發出「啊」", words: [
+    { en: "sun", hl: "u", zh: "☀️ 太陽" }, { en: "bus", hl: "u", zh: "🚌 公車" }, { en: "cup", hl: "u", zh: "🥤 杯子" }, { en: "duck", hl: "u", zh: "🦆 鴨子" }
+  ]},
+
+  // 長母音 (Magic E)
+  { id: "k_a_l", mode: "kids", cat: "長母音", kk: "[e]", phonics: "長母音 a_e", audioKey: "ph_a_long", synth: "tts", speakText: "ay", tip: "字尾 e 不發音，前面 a 唸字母本身名字", words: [
+    { en: "cake", hl: "a", zh: "🎂 蛋糕" }, { en: "lake", hl: "a", zh: "🏞️ 湖泊" }, { en: "name", hl: "a", zh: "📛 名字" }, { en: "gate", hl: "a", zh: "🚪 大門" }
+  ]},
+  { id: "k_e_l", mode: "kids", cat: "長母音", kk: "[i]", phonics: "長母音 ee / e_e", audioKey: "ph_e_long", synth: "tts", speakText: "ee", tip: "嘴角向兩旁微笑拉開，拉長音", words: [
+    { en: "bee", hl: "ee", zh: "🐝 蜜蜂" }, { en: "tree", hl: "ee", zh: "🌳 大樹" }, { en: "feet", hl: "ee", zh: "🦶 雙腳" }, { en: "green", hl: "ee", zh: "🟢 綠色" }
+  ]},
+  { id: "k_i_l", mode: "kids", cat: "長母音", kk: "[aɪ]", phonics: "長母音 i_e", audioKey: "ph_i_long", synth: "tts", speakText: "eye", tip: "字尾 e 不發音，i 唸字母本身名字", words: [
+    { en: "bike", hl: "i", zh: "🚲 腳踏車" }, { en: "kite", hl: "i", zh: "🪁 風箏" }, { en: "five", hl: "i", zh: "5️⃣ 數字五" }, { en: "time", hl: "i", zh: "⏰ 時間" }
+  ]},
+  { id: "k_o_l", mode: "kids", cat: "長母音", kk: "[o]", phonics: "長母音 o_e", audioKey: "ph_o_long", synth: "tts", speakText: "oh", tip: "雙唇收圓向前突出，唸字母 O 本身音", words: [
+    { en: "nose", hl: "o", zh: "👃 鼻子" }, { en: "rose", hl: "o", zh: "🌹 玫瑰" }, { en: "home", hl: "o", zh: "🏠 家" }, { en: "bone", hl: "o", zh: "🦴 骨頭" }
+  ]},
+  { id: "k_u_l", mode: "kids", cat: "長母音", kk: "[ju] / [u]", phonics: "長母音 u_e", audioKey: "ph_u_long", synth: "tts", speakText: "you", tip: "字尾 e 不發音，u 唸 you 或 oo", words: [
+    { en: "cute", hl: "u", zh: "🥰 可愛的" }, { en: "tube", hl: "u", zh: "🧪 管子" }, { en: "blue", hl: "ue", zh: "🔵 藍色" }, { en: "glue", hl: "ue", zh: "🧴 膠水" }
+  ]},
+
+  // 21 個基礎子音
+  { id: "k_b", mode: "kids", cat: "基礎子音", kk: "[b]", phonics: "子音 b", audioKey: "ph_b", synth: "tts", speakText: "buh", tip: "雙唇緊閉再爆破彈開，聲帶振動", words: [
+    { en: "ball", hl: "b", zh: "⚽ 球" }, { en: "boy", hl: "b", zh: "👦 男孩" }, { en: "book", hl: "b", zh: "📖 書本" }, { en: "bear", hl: "b", zh: "🐻 熊" }
+  ]},
+  { id: "k_c", mode: "kids", cat: "基礎子音", kk: "[k]", phonics: "子音 c (硬音)", audioKey: "ph_k", synth: "burst_k", speakText: "k", tip: "舌根抵軟顎送出無聲氣流，不振動聲帶", words: [
+    { en: "car", hl: "c", zh: "🚗 汽車" }, { en: "cup", hl: "c", zh: "🥤 杯子" }, { en: "cow", hl: "c", zh: "🐮 乳牛" }, { en: "cap", hl: "c", zh: "🧢 鴨舌帽" }
+  ]},
+  { id: "k_d", mode: "kids", cat: "基礎子音", kk: "[d]", phonics: "子音 d", audioKey: "ph_d", synth: "tts", speakText: "duh", tip: "舌尖輕頂上齒齦彈開，聲帶振動", words: [
+    { en: "door", hl: "d", zh: "🚪 門" }, { en: "duck", hl: "d", zh: "🦆 鴨子" }, { en: "desk", hl: "d", zh: "🪑 書桌" }, { en: "dad", hl: "d", zh: "👨 爸爸" }
+  ]},
+  { id: "k_f", mode: "kids", cat: "基礎子音", kk: "[f]", phonics: "子音 f", audioKey: "ph_f", synth: "noise_f", speakText: "f", tip: "上排門牙輕咬下唇，吹出無聲氣流", words: [
+    { en: "fan", hl: "f", zh: "🪭 電風扇" }, { en: "frog", hl: "f", zh: "🐸 青蛙" }, { en: "foot", hl: "f", zh: "🦶 腳" }, { en: "five", hl: "f", zh: "5️⃣ 五" }
+  ]},
+  { id: "k_g", mode: "kids", cat: "基礎子音", kk: "[g]", phonics: "子音 g (硬音)", audioKey: "ph_g", synth: "tts", speakText: "guh", tip: "舌根抵軟顎彈開，聲帶振動", words: [
+    { en: "girl", hl: "g", zh: "👧 女孩" }, { en: "goat", hl: "g", zh: "🐐 山羊" }, { en: "gift", hl: "g", zh: "🎁 禮物" }, { en: "game", hl: "g", zh: "🎮 遊戲" }
+  ]},
+  { id: "k_h", mode: "kids", cat: "基礎子音", kk: "[h]", phonics: "子音 h", audioKey: "ph_h", synth: "noise_h", speakText: "h", tip: "張嘴自然哈氣，像冬天哈氣暖手", words: [
+    { en: "hat", hl: "h", zh: "🎩 帽子" }, { en: "hand", hl: "h", zh: "✋ 手" }, { en: "horse", hl: "h", zh: "🐴 馬" }, { en: "house", hl: "h", zh: "🏡 房子" }
+  ]},
+  { id: "k_j", mode: "kids", cat: "基礎子音", kk: "[dʒ]", phonics: "子音 j", audioKey: "ph_j", synth: "tts", speakText: "juh", tip: "雙唇微翹，舌尖抵上齒齦後方振動", words: [
+    { en: "jam", hl: "j", zh: "🍓 果醬" }, { en: "jet", hl: "j", zh: "✈️ 噴射機" }, { en: "jump", hl: "j", zh: "🦘 跳躍" }, { en: "juice", hl: "j", zh: "🧃 果汁" }
+  ]},
+  { id: "k_k", mode: "kids", cat: "基礎子音", kk: "[k]", phonics: "子音 k", audioKey: "ph_k", synth: "burst_k", speakText: "k", tip: "舌根抵軟顎送出無聲氣流", words: [
+    { en: "key", hl: "k", zh: "🔑 鑰匙" }, { en: "king", hl: "k", zh: "👑 國王" }, { en: "kid", hl: "k", zh: "🧒 小孩" }, { en: "kite", hl: "k", zh: "🪁 風箏" }
+  ]},
+  { id: "k_l", mode: "kids", cat: "基礎子音", kk: "[l]", phonics: "子音 l", audioKey: "ph_l", synth: "tts", speakText: "lll", tip: "舌尖緊抵上門牙後方齒齦，聲帶振動", words: [
+    { en: "lion", hl: "l", zh: "🦁 獅子" }, { en: "leg", hl: "l", zh: "🦵 腿" }, { en: "leaf", hl: "l", zh: "🍃 樹葉" }, { en: "lamp", hl: "l", zh: "💡 檯燈" }
+  ]},
+  { id: "k_m", mode: "kids", cat: "基礎子音", kk: "[m]", phonics: "子音 m", audioKey: "ph_m", synth: "tts", speakText: "mmm", tip: "雙唇緊閉，聲音從鼻腔發出共鳴", words: [
+    { en: "mom", hl: "m", zh: "👩 媽媽" }, { en: "moon", hl: "m", zh: "🌙 月亮" }, { en: "milk", hl: "m", zh: "🥛 牛奶" }, { en: "map", hl: "m", zh: "🗺️ 地圖" }
+  ]},
+  { id: "k_n", mode: "kids", cat: "基礎子音", kk: "[n]", phonics: "子音 n", audioKey: "ph_n", synth: "tts", speakText: "nnn", tip: "嘴巴微開，舌尖抵上齒齦，鼻腔共鳴", words: [
+    { en: "net", hl: "n", zh: "🥅 網子" }, { en: "nose", hl: "n", zh: "👃 鼻子" }, { en: "nine", hl: "n", zh: "9️⃣ 九" }, { en: "nut", hl: "n", zh: "🥜 堅果" }
+  ]},
+  { id: "k_p", mode: "kids", cat: "基礎子音", kk: "[p]", phonics: "子音 p", audioKey: "ph_p", synth: "burst_p", speakText: "p", tip: "雙唇緊閉再無聲送氣爆開，聲帶不振動", words: [
+    { en: "pen", hl: "p", zh: "🖊️ 筆" }, { en: "pig", hl: "p", zh: "🐷 豬" }, { en: "pan", hl: "p", zh: "🍳 平底鍋" }, { en: "park", hl: "p", zh: "🏞️ 公園" }
+  ]},
+  { id: "k_q", mode: "kids", cat: "基礎子音", kk: "[kw]", phonics: "子音 qu", audioKey: "ph_qu", synth: "tts", speakText: "kwuh", tip: "q 常與 u 連用，先發 [k] 再圓唇滑向 [w]", words: [
+    { en: "queen", hl: "qu", zh: "👸 皇后" }, { en: "quiz", hl: "qu", zh: "❓ 測驗" }, { en: "quick", hl: "qu", zh: "⚡ 快速的" }, { en: "quilt", hl: "qu", zh: "🛏️ 棉被" }
+  ]},
+  { id: "k_r", mode: "kids", cat: "基礎子音", kk: "[r]", phonics: "子音 r", audioKey: "ph_r", synth: "tts", speakText: "rrr", tip: "雙唇微圓向前，舌尖向上捲起不碰上顎", words: [
+    { en: "run", hl: "r", zh: "🏃 跑步" }, { en: "red", hl: "r", zh: "🔴 紅色" }, { en: "rain", hl: "r", zh: "🌧️ 下雨" }, { en: "rabbit", hl: "r", zh: "🐰 兔子" }
+  ]},
+  { id: "k_s", mode: "kids", cat: "基礎子音", kk: "[s]", phonics: "子音 s", audioKey: "ph_s", synth: "noise_s", speakText: "s", tip: "上下牙齒輕合，舌尖靠近齒齦吹出細氣流", words: [
+    { en: "sun", hl: "s", zh: "☀️ 太陽" }, { en: "six", hl: "s", zh: "6️⃣ 六" }, { en: "sock", hl: "s", zh: "🧦 襪子" }, { en: "star", hl: "s", zh: "⭐ 星星" }
+  ]},
+  { id: "k_t", mode: "kids", cat: "基礎子音", kk: "[t]", phonics: "子音 t", audioKey: "ph_t", synth: "burst_t", speakText: "t", tip: "舌尖抵上齒齦無聲彈開送氣", words: [
+    { en: "ten", hl: "t", zh: "🔟 十" }, { en: "top", hl: "t", zh: "🔝 頂端" }, { en: "tiger", hl: "t", zh: "🐯 老虎" }, { en: "tree", hl: "t", zh: "🌳 樹" }
+  ]},
+  { id: "k_v", mode: "kids", cat: "基礎子音", kk: "[v]", phonics: "子音 v", audioKey: "ph_v", synth: "tts", speakText: "vvv", tip: "上門牙輕咬下唇，聲帶用力振動發出酥麻感", words: [
+    { en: "van", hl: "v", zh: "🚐 廂型車" }, { en: "vest", hl: "v", zh: "🦺 背心" }, { en: "vase", hl: "v", zh: "🏺 花瓶" }, { en: "violin", hl: "v", zh: "🎻 小提琴" }
+  ]},
+  { id: "k_w", mode: "kids", cat: "基礎子音", kk: "[w]", phonics: "子音 w", audioKey: "ph_w", synth: "tts", speakText: "wuh", tip: "雙唇收小圓向前突出，再滑開振動", words: [
+    { en: "web", hl: "w", zh: "🕸️ 蜘蛛網" }, { en: "wind", hl: "w", zh: "💨 風" }, { en: "water", hl: "w", zh: "💧 水" }, { en: "watch", hl: "w", zh: "⌚ 手錶" }
+  ]},
+  { id: "k_x", mode: "kids", cat: "基礎子音", kk: "[ks]", phonics: "子音 x", audioKey: "ph_x", synth: "noise_s", speakText: "ks", tip: "在字尾常唸 [ks]，像快速連唸 k + s", words: [
+    { en: "box", hl: "x", zh: "📦 箱子" }, { en: "fox", hl: "x", zh: "🦊 狐狸" }, { en: "six", hl: "x", zh: "6️⃣ 六" }, { en: "ox", hl: "x", zh: "🐂 公牛" }
+  ]},
+  { id: "k_y", mode: "kids", cat: "基礎子音", kk: "[j]", phonics: "子音 y", audioKey: "ph_y", synth: "tts", speakText: "yuh", tip: "舌面抬高靠近硬顎，嘴角微拉聲帶振動", words: [
+    { en: "yes", hl: "y", zh: "⭕ 是的" }, { en: "yo-yo", hl: "y", zh: "🪀 溜溜球" }, { en: "yellow", hl: "y", zh: "🟡 黃色" }, { en: "yak", hl: "y", zh: "🦬 犛牛" }
+  ]},
+  { id: "k_z", mode: "kids", cat: "基礎子音", kk: "[z]", phonics: "子音 z", audioKey: "ph_z", synth: "tts", speakText: "zzz", tip: "嘴型與 s 相同，但聲帶振動像蜜蜂嗡嗡聲", words: [
+    { en: "zoo", hl: "z", zh: "🦁 動物園" }, { en: "zebra", hl: "z", zh: "🦓 斑馬" }, { en: "zero", hl: "z", zh: "0️⃣ 零" }, { en: "zip", hl: "z", zh: "🤐 拉鍊" }
+  ]},
+
+  // 入門雙子音
+  { id: "k_sh", mode: "kids", cat: "入門雙子音", kk: "[ʃ]", phonics: "雙子音 sh", audioKey: "ph_sh", synth: "noise_sh", speakText: "sh", tip: "雙唇微翹向前，像比「噓」安靜的氣流聲", words: [
+    { en: "ship", hl: "sh", zh: "🚢 輪船" }, { en: "fish", hl: "sh", zh: "🐟 魚" }, { en: "shop", hl: "sh", zh: "🏪 商店" }, { en: "shoe", hl: "sh", zh: "👟 鞋子" }
+  ]},
+  { id: "k_ch", mode: "kids", cat: "入門雙子音", kk: "[tʃ]", phonics: "雙子音 ch", audioKey: "ph_ch", synth: "noise_sh", speakText: "ch", tip: "舌尖抵上齒齦後方無聲送氣，像火車聲", words: [
+    { en: "chair", hl: "ch", zh: "🪑 椅子" }, { en: "chick", hl: "ch", zh: "🐥 小雞" }, { en: "cheese", hl: "ch", zh: "🧀 起司" }, { en: "peach", hl: "ch", zh: "🍑 水蜜桃" }
+  ]},
+  { id: "k_th", mode: "kids", cat: "入門雙子音", kk: "[θ]", phonics: "雙子音 th (無聲)", audioKey: "ph_th_unvoiced", synth: "noise_th", speakText: "th", tip: "舌尖輕輕伸出上下門牙之間，吹出無聲氣流", words: [
+    { en: "three", hl: "th", zh: "3️⃣ 三" }, { en: "bath", hl: "th", zh: "🛁 洗澡" }, { en: "teeth", hl: "th", zh: "🦷 牙齒" }, { en: "thank", hl: "th", zh: "🙏 謝謝" }
+  ]},
+
+  // ================= 2. 初學成人 (Adult) =================
+  { id: "a_v_i_long", mode: "adult", cat: "全套母音", kk: "[i]", phonics: "前高展唇長音", audioKey: "ph_i_tense", synth: "tts", speakText: "ee", tip: "嘴角向兩側緊繃拉開，舌尖抵下齒背", words: [
+    { en: "see", hl: "ee", zh: "看見" }, { en: "team", hl: "ea", zh: "團隊" }, { en: "key", hl: "ey", zh: "鑰匙" }, { en: "piece", hl: "ie", zh: "一片" }
+  ]},
+  { id: "a_v_i_short", mode: "adult", cat: "全套母音", kk: "[ɪ]", phonics: "前高鬆弛短音", audioKey: "ph_i_short", synth: "vowel_ih", speakText: "ih", tip: "臉頰完全放鬆不緊繃，口腔空間比 [i] 略大", words: [
+    { en: "sit", hl: "i", zh: "坐下" }, { en: "live", hl: "i", zh: "居住" }, { en: "busy", hl: "u", zh: "忙碌的" }, { en: "gym", hl: "y", zh: "健身房" }
+  ]},
+  { id: "a_v_e_long", mode: "adult", cat: "全套母音", kk: "[e]", phonics: "雙母音滑音 [eɪ]", audioKey: "ph_a_long", synth: "tts", speakText: "ay", tip: "由 [ɛ] 順暢滑向 [ɪ]，下巴微向上合攏", words: [
+    { en: "day", hl: "ay", zh: "白天" }, { en: "rain", hl: "ai", zh: "下雨" }, { en: "make", hl: "a", zh: "製作" }, { en: "great", hl: "ea", zh: "很棒的" }
+  ]},
+  { id: "a_v_e_short", mode: "adult", cat: "全套母音", kk: "[ɛ]", phonics: "前中展唇短音", audioKey: "ph_e_short", synth: "vowel_eh", speakText: "eh", tip: "開口度約食指一指寬，嘴角自然微展", words: [
+    { en: "bed", hl: "e", zh: "床" }, { en: "head", hl: "ea", zh: "頭部" }, { en: "said", hl: "ai", zh: "說(過去式)" }, { en: "many", hl: "a", zh: "許多的" }
+  ]},
+  { id: "a_v_ae", mode: "adult", cat: "全套母音", kk: "[æ]", phonics: "前低大開口音", audioKey: "ph_a_short", synth: "vowel_ae", speakText: "aah", tip: "下巴明顯下壓張大，嘴角向兩側橫向拉開", words: [
+    { en: "map", hl: "a", zh: "地圖" }, { en: "black", hl: "a", zh: "黑色" }, { en: "happy", hl: "a", zh: "快樂的" }, { en: "bank", hl: "a", zh: "銀行" }
+  ]},
+  { id: "a_v_ah", mode: "adult", cat: "全套母音", kk: "[ɑ]", phonics: "後低大開口音", audioKey: "ph_o_short", synth: "vowel_ah", speakText: "ah", tip: "口腔上下完全打開，舌身平放後縮", words: [
+    { en: "hot", hl: "o", zh: "熱的" }, { en: "stop", hl: "o", zh: "停止" }, { en: "father", hl: "a", zh: "父親" }, { en: "watch", hl: "a", zh: "手錶/觀看" }
+  ]},
+  { id: "a_v_aw", mode: "adult", cat: "全套母音", kk: "[ɔ]", phonics: "後中圓唇音", audioKey: "ph_aw", synth: "tts", speakText: "aw", tip: "雙唇收圓微向前突，口腔空間大而深", words: [
+    { en: "law", hl: "aw", zh: "法律" }, { en: "call", hl: "a", zh: "打電話" }, { en: "bought", hl: "ou", zh: "買(過去式)" }, { en: "cause", hl: "au", zh: "原因" }
+  ]},
+  { id: "a_v_o_long", mode: "adult", cat: "全套母音", kk: "[o]", phonics: "後圓唇滑音 [oʊ]", audioKey: "ph_o_long", synth: "tts", speakText: "oh", tip: "雙唇由半圓逐漸收小圓向前突出", words: [
+    { en: "go", hl: "o", zh: "去" }, { en: "boat", hl: "oa", zh: "船" }, { en: "snow", hl: "ow", zh: "雪" }, { en: "home", hl: "o", zh: "家" }
+  ]},
+  { id: "a_v_u_short", mode: "adult", cat: "全套母音", kk: "[ʊ]", phonics: "後高鬆弛短音", audioKey: "ph_oo_short", synth: "tts", speakText: "uh", tip: "雙唇微圓不緊繃，短促輕聲發出", words: [
+    { en: "book", hl: "oo", zh: "書本" }, { en: "good", hl: "oo", zh: "好的" }, { en: "put", hl: "u", zh: "放" }, { en: "could", hl: "ou", zh: "能夠" }
+  ]},
+  { id: "a_v_u_long", mode: "adult", cat: "全套母音", kk: "[u]", phonics: "後高緊繃圓唇音", audioKey: "ph_oo_long", synth: "tts", speakText: "oo", tip: "雙唇用力收成小圓孔向前突出，拉長音", words: [
+    { en: "food", hl: "oo", zh: "食物" }, { en: "blue", hl: "ue", zh: "藍色" }, { en: "new", hl: "ew", zh: "新的" }, { en: "group", hl: "ou", zh: "群組" }
+  ]},
+  { id: "a_v_uh", mode: "adult", cat: "全套母音", kk: "[ʌ]", phonics: "中低央母音", audioKey: "ph_u_short", synth: "vowel_uh", speakText: "uh", tip: "嘴唇與舌頭完全自然放鬆，短促發音", words: [
+    { en: "cup", hl: "u", zh: "杯子" }, { en: "love", hl: "o", zh: "愛" }, { en: "sun", hl: "u", zh: "太陽" }, { en: "money", hl: "o", zh: "金錢" }
+  ]},
+  { id: "a_v_schwa", mode: "adult", cat: "全套母音", kk: "[ə]", phonics: "弱化央母音 Schwa", audioKey: "ph_schwa", synth: "vowel_uh", speakText: "uh", tip: "非重音音節專屬，極輕、極短、不費力帶過", words: [
+    { en: "about", hl: "a", zh: "關於" }, { en: "banana", hl: "a", zh: "香蕉" }, { en: "problem", hl: "e", zh: "問題" }, { en: "support", hl: "u", zh: "支持" }
+  ]},
+
+  // 複合子音與雙母音
+  { id: "a_c_th_v", mode: "adult", cat: "複合子音", kk: "[ð]", phonics: "有聲咬舌音 th", audioKey: "ph_th_voiced", synth: "tts", speakText: "thuh", tip: "舌尖輕夾上下門牙之間，聲帶用力振動", words: [
+    { en: "this", hl: "th", zh: "這個" }, { en: "that", hl: "th", zh: "那個" }, { en: "mother", hl: "th", zh: "母親" }, { en: "weather", hl: "th", zh: "天氣" }
+  ]},
+  { id: "a_c_th_u", mode: "adult", cat: "複合子音", kk: "[θ]", phonics: "無聲咬舌音 th", audioKey: "ph_th_unvoiced", synth: "noise_th", speakText: "th", tip: "舌尖輕夾上下門牙之間，純吹氣不振動聲帶", words: [
+    { en: "think", hl: "th", zh: "思考" }, { en: "thank", hl: "th", zh: "感謝" }, { en: "month", hl: "th", zh: "月份" }, { en: "health", hl: "th", zh: "健康" }
+  ]},
+  { id: "a_c_ng", mode: "adult", cat: "複合子音", kk: "[ŋ]", phonics: "軟顎鼻音 ng", audioKey: "ph_ng", synth: "tts", speakText: "ng", tip: "舌根抬起貼住軟顎阻斷口腔氣流，從鼻腔共鳴", words: [
+    { en: "sing", hl: "ng", zh: "唱歌" }, { en: "long", hl: "ng", zh: "長的" }, { en: "thank", hl: "n", zh: "感謝" }, { en: "English", hl: "n", zh: "英文" }
+  ]},
+  { id: "a_c_ph", mode: "adult", cat: "複合子音", kk: "[f]", phonics: "複合字母 ph / gh", audioKey: "ph_f", synth: "noise_f", speakText: "f", tip: "拼寫為 ph 或特定字尾 gh，發音與 [f] 完全相同", words: [
+    { en: "phone", hl: "ph", zh: "電話" }, { en: "photo", hl: "ph", zh: "照片" }, { en: "laugh", hl: "gh", zh: "大笑" }, { en: "enough", hl: "gh", zh: "足夠的" }
+  ]},
+  { id: "a_d_ai", mode: "adult", cat: "雙母音滑音", kk: "[aɪ]", phonics: "雙母音 i / y / igh", audioKey: "ph_i_long", synth: "tts", speakText: "eye", tip: "嘴巴由大開的 [a] 快速滑向展唇的 [ɪ]", words: [
+    { en: "time", hl: "i", zh: "時間" }, { en: "night", hl: "igh", zh: "夜晚" }, { en: "fly", hl: "y", zh: "飛翔" }, { en: "buy", hl: "uy", zh: "購買" }
+  ]},
+  { id: "a_d_au", mode: "adult", cat: "雙母音滑音", kk: "[aʊ]", phonics: "雙母音 ou / ow", audioKey: "ph_au", synth: "tts", speakText: "ow", tip: "嘴巴由大開的 [a] 滑向收圓突出的 [ʊ]", words: [
+    { en: "house", hl: "ou", zh: "房子" }, { en: "now", hl: "ow", zh: "現在" }, { en: "sound", hl: "ou", zh: "聲音" }, { en: "brown", hl: "ow", zh: "棕色" }
+  ]},
+  { id: "a_d_oi", mode: "adult", cat: "雙母音滑音", kk: "[ɔɪ]", phonics: "雙母音 oi / oy", audioKey: "ph_oi", synth: "tts", speakText: "oy", tip: "雙唇先收圓發 [ɔ]，再向兩側展開滑向 [ɪ]", words: [
+    { en: "boy", hl: "oy", zh: "男孩" }, { en: "coin", hl: "oi", zh: "硬幣" }, { en: "voice", hl: "oi", zh: "聲音" }, { en: "enjoy", hl: "oy", zh: "享受" }
+  ]},
+
+  // ================= 3. 加強版 (Advanced) =================
+  // R 控母音
+  { id: "adv_r_er", mode: "advanced", cat: "R 控母音", kk: "[ɝ] / [ɚ]", phonics: "重讀與弱讀捲舌音", audioKey: "ph_er", synth: "tts", speakText: "er", tip: "舌尖向後上方捲起（不碰上顎），雙唇微圓", words: [
+    { en: "bird", hl: "ir", zh: "鳥" }, { en: "work", hl: "or", zh: "工作" }, { en: "learn", hl: "ear", zh: "學習" }, { en: "teacher", hl: "er", zh: "老師" }
+  ]},
+  { id: "adv_r_ar", mode: "advanced", cat: "R 控母音", kk: "[ɑr]", phonics: "R 控母音 ar", audioKey: "ph_ar", synth: "tts", speakText: "ar", tip: "先大開口發 [ɑ]，緊接著舌尖上捲帶出 [r]", words: [
+    { en: "car", hl: "ar", zh: "汽車" }, { en: "star", hl: "ar", zh: "星星" }, { en: "heart", hl: "ear", zh: "心臟" }, { en: "market", hl: "ar", zh: "市場" }
+  ]},
+  { id: "adv_r_or", mode: "advanced", cat: "R 控母音", kk: "[ɔr]", phonics: "R 控母音 or / ore", audioKey: "ph_or", synth: "tts", speakText: "or", tip: "先圓唇發 [ɔ]，緊接著舌尖上捲帶出 [r]", words: [
+    { en: "more", hl: "ore", zh: "更多的" }, { en: "door", hl: "oor", zh: "門" }, { en: "four", hl: "our", zh: "四" }, { en: "report", hl: "or", zh: "報告" }
+  ]},
+  { id: "adv_r_air", mode: "advanced", cat: "R 控母音", kk: "[ɛr]", phonics: "R 控母音 air / ear", audioKey: "ph_air", synth: "tts", speakText: "air", tip: "由前中音 [ɛ] 順勢上捲滑入 [r]", words: [
+    { en: "air", hl: "air", zh: "空氣" }, { en: "care", hl: "are", zh: "關心" }, { en: "bear", hl: "ear", zh: "熊" }, { en: "where", hl: "ere", zh: "哪裡" }
+  ]},
+  { id: "adv_r_ear", mode: "advanced", cat: "R 控母音", kk: "[ɪr]", phonics: "R 控母音 ear / eer", audioKey: "ph_ear", synth: "tts", speakText: "ear", tip: "由高前音 [ɪ] 順勢上捲滑入 [r]", words: [
+    { en: "ear", hl: "ear", zh: "耳朵" }, { en: "near", hl: "ear", zh: "靠近" }, { en: "beer", hl: "eer", zh: "啤酒" }, { en: "here", hl: "ere", zh: "這裡" }
+  ]},
+
+  // 易混淆音標對比 (Minimal Pairs)
+  { id: "adv_mp_i", mode: "advanced", cat: "易混淆音對比", kk: "[ɪ] vs [i]", phonics: "短鬆音 vs 長緊音", audioKey: "ph_mp_i", synth: "tts", speakText: "ih, ee", tip: "留意肌肉張力：ship (鬆短) vs sheep (緊長)", words: [
+    { en: "ship", hl: "i", zh: "船 [ɪ]" }, { en: "sheep", hl: "ee", zh: "綿羊 [i]" }, { en: "live", hl: "i", zh: "居住 [ɪ]" }, { en: "leave", hl: "ea", zh: "離開 [i]" }
+  ]},
+  { id: "adv_mp_ae", mode: "advanced", cat: "易混淆音對比", kk: "[æ] vs [ɛ]", phonics: "大開口 vs 一指寬", audioKey: "ph_mp_ae", synth: "tts", speakText: "aah, eh", tip: "下巴開度決定字義：bad (下巴壓低) vs bed (一指寬)", words: [
+    { en: "bad", hl: "a", zh: "壞的 [æ]" }, { en: "bed", hl: "e", zh: "床 [ɛ]" }, { en: "man", hl: "a", zh: "男人 [æ]" }, { en: "men", hl: "e", zh: "男人們 [ɛ]" }
+  ]},
+  { id: "adv_mp_th", mode: "advanced", cat: "易混淆音對比", kk: "[θ] vs [s]", phonics: "咬舌氣流 vs 齒齦氣流", audioKey: "ph_mp_th", synth: "tts", speakText: "th, s", tip: "舌尖位置決定清晰度：think (伸舌) vs sink (縮舌)", words: [
+    { en: "think", hl: "th", zh: "思考 [θ]" }, { en: "sink", hl: "s", zh: "下沉 [s]" }, { en: "thank", hl: "th", zh: "感謝 [θ]" }, { en: "sank", hl: "s", zh: "下沉(過去) [s]" }
+  ]},
+  { id: "adv_mp_lr", mode: "advanced", cat: "易混淆音對比", kk: "[l] vs [r]", phonics: "舌尖抵齦 vs 懸空捲舌", audioKey: "ph_mp_lr", synth: "tts", speakText: "lll, rrr", tip: "light 舌尖務必頂住上齒齦；right 舌尖懸空後捲", words: [
+    { en: "light", hl: "l", zh: "光線 [l]" }, { en: "right", hl: "r", zh: "正確 [r]" }, { en: "glass", hl: "l", zh: "玻璃 [l]" }, { en: "grass", hl: "r", zh: "草地 [r]" }
+  ]},
+
+  // 無聲字母與特殊規則
+  { id: "adv_sil_kn", mode: "advanced", cat: "無聲字母", kk: "[n] / [r]", phonics: "不發音的 kn / wr", audioKey: "ph_sil_kn", synth: "tts", speakText: "n, r", tip: "字首 kn 的 k 不發音；字首 wr 的 w 不發音", words: [
+    { en: "know", hl: "kn", zh: "知道" }, { en: "knife", hl: "kn", zh: "刀子" }, { en: "write", hl: "wr", zh: "寫字" }, { en: "wrong", hl: "wr", zh: "錯誤的" }
+  ]},
+  { id: "adv_sil_mb", mode: "advanced", cat: "無聲字母", kk: "[m] / [ɔ]", phonics: "不發音的 mb / alk", audioKey: "ph_sil_mb", synth: "tts", speakText: "m, awk", tip: "字尾 mb 的 b 不發音；alk/alm 中的 l 常不發音", words: [
+    { en: "climb", hl: "mb", zh: "攀爬" }, { en: "thumb", hl: "mb", zh: "拇指" }, { en: "walk", hl: "lk", zh: "走路" }, { en: "calm", hl: "lm", zh: "冷靜的" }
+  ]},
+  { id: "adv_rule_cg", mode: "advanced", cat: "特殊拼讀規則", kk: "[s] / [dʒ]", phonics: "軟音 C 與軟音 G", audioKey: "ph_soft_cg", synth: "tts", speakText: "s, juh", tip: "C 或 G 後面接 e, i, y 時，分別軟化唸 [s] 與 [dʒ]", words: [
+    { en: "city", hl: "c", zh: "城市 [s]" }, { en: "center", hl: "c", zh: "中心 [s]" }, { en: "gym", hl: "g", zh: "健身房 [dʒ]" }, { en: "page", hl: "g", zh: "頁碼 [dʒ]" }
+  ]},
+  { id: "adv_rule_ed", mode: "advanced", cat: "特殊拼讀規則", kk: "[t] / [d] / [ɪd]", phonics: "過去式 -ed 三種讀法", audioKey: "ph_ed", synth: "tts", speakText: "t, d, id", tip: "無聲後唸 [t]；有聲後唸 [d]；t/d 結尾後唸 [ɪd]", words: [
+    { en: "worked", hl: "ed", zh: "工作 [t]" }, { en: "played", hl: "ed", zh: "玩耍 [d]" }, { en: "wanted", hl: "ed", zh: "想要 [ɪd]" }, { en: "needed", hl: "ed", zh: "需要 [ɪd]" }
+  ]}
+];
+
+/**
+ * ============================================================================
+ * 3. 應用程式狀態與儲存層 (IndexedDB + LocalStorage + Supabase Cloud)
+ * ============================================================================
+ */
+let state = {
+  mode: "kids",
+  cat: "全部",
+  search: "",
+  speed: 1.0,
+  curriculum: [],
+  localRecordings: {},   // key -> Blob
+  cloudManifest: { audioUrls: {}, customCards: null, updatedAt: 0 },
+  studentBlobs: {},      // cardId -> Blob
+  adminPin: "alibuda888",
+  sbConfig: { ...DEFAULT_SUPABASE_CONFIG }
+};
+
+let audioCtx = null;
+let activeAudioEl = null;
+let mediaRecorder = null;
+let activeRecStream = null;
+let volAnimFrame = null;
+
+// 初始化 IndexedDB 儲存本機錄音
+function openAudioDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("AlibudaPhonicsDB", 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("recordings")) {
+        db.createObjectStore("recordings");
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveLocalBlob(key, blob) {
+  state.localRecordings[key] = blob;
+  try {
+    const db = await openAudioDB();
+    const tx = db.transaction("recordings", "readwrite");
+    tx.objectStore("recordings").put(blob, key);
+  } catch (e) {
+    console.warn("IndexedDB write skipped:", e);
+  }
+}
+
+async function deleteLocalBlob(key) {
+  delete state.localRecordings[key];
+  try {
+    const db = await openAudioDB();
+    const tx = db.transaction("recordings", "readwrite");
+    tx.objectStore("recordings").delete(key);
+  } catch (e) {}
+}
+
+async function loadAllLocalBlobs() {
+  try {
+    const db = await openAudioDB();
+    const tx = db.transaction("recordings", "readonly");
+    const store = tx.objectStore("recordings");
+    return new Promise(resolve => {
+      const keysReq = store.getAllKeys();
+      keysReq.onsuccess = async () => {
+        const keys = keysReq.result || [];
+        for (const k of keys) {
+          const valReq = store.get(k);
+          await new Promise(r => {
+            valReq.onsuccess = () => {
+              if (valReq.result) state.localRecordings[k] = valReq.result;
+              r();
+            };
+            valReq.onerror = () => r();
+          });
+        }
+        resolve();
+      };
+      keysReq.onerror = () => resolve();
+    });
+  } catch (e) {}
+}
+
+/**
+ * ============================================================================
+ * 4. 聲學氣流合成器 + 美式語音雙軌發音引擎
+ * ============================================================================
+ */
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function playSynthesizedConsonant(type) {
+  ensureAudioCtx();
+  if (!audioCtx) return false;
+  const now = audioCtx.currentTime;
+  const dur = type.startsWith("burst") ? 0.14 : 0.34;
+  const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = audioCtx.createBiquadFilter();
+  const gain = audioCtx.createGain();
+
+  if (type === "noise_s") {
+    filter.type = "highpass"; filter.frequency.value = 4800;
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  } else if (type === "noise_sh") {
+    filter.type = "bandpass"; filter.frequency.value = 2600; filter.Q.value = 1.4;
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.32, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  } else if (type === "noise_f" || type === "noise_th") {
+    filter.type = "highpass"; filter.frequency.value = type === "noise_th" ? 3200 : 2200;
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.2, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  } else if (type === "noise_h") {
+    filter.type = "bandpass"; filter.frequency.value = 1100; filter.Q.value = 0.8;
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.26, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  } else if (type.startsWith("burst")) {
+    filter.type = "bandpass";
+    filter.frequency.value = type === "burst_p" ? 900 : (type === "burst_t" ? 3400 : 1700);
+    filter.Q.value = 1.2;
+    gain.gain.setValueAtTime(0.42, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+  } else {
+    return false;
+  }
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  noise.start(now);
+  noise.stop(now + dur);
+  return true;
+}
+
+function speakTTS(text, rateMultiplier = 1.0, onEnd = null) {
+  if (!("speechSynthesis" in window)) {
+    if (onEnd) onEnd();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = Math.max(0.45, Math.min(1.2, state.speed * rateMultiplier));
+  const voices = window.speechSynthesis.getVoices();
+  const usVoice = voices.find(v => v.lang === "en-US" && (v.name.includes("Google") || v.name.includes("Samantha") || v.name.includes("Natural")))
+               || voices.find(v => v.lang && v.lang.startsWith("en-US"))
+               || voices.find(v => v.lang && v.lang.startsWith("en"));
+  if (usVoice) utter.voice = usVoice;
+  if (onEnd) {
+    utter.onend = onEnd;
+    utter.onerror = onEnd;
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+// 統一播放入口：優先本機錄音 -> 雲端錄音 -> 聲學合成 / TTS
+function playAudioItem(audioKey, fallbackText, synthType = "tts", targetEl = null, onComplete = null) {
+  ensureAudioCtx();
+  if (activeAudioEl) {
+    activeAudioEl.pause();
+    activeAudioEl = null;
+  }
+  if (targetEl) {
+    targetEl.classList.add("playing-ring");
+    setTimeout(() => targetEl.classList.remove("playing-ring"), 650);
+  }
+
+  // 1. 本機教師錄音
+  if (state.localRecordings[audioKey]) {
+    const url = URL.createObjectURL(state.localRecordings[audioKey]);
+    const audio = new Audio(url);
+    audio.playbackRate = state.speed;
+    activeAudioEl = audio;
+    audio.onended = () => { URL.revokeObjectURL(url); if (onComplete) onComplete(); };
+    audio.onerror = () => { if (onComplete) onComplete(); };
+    audio.play().catch(() => speakTTS(fallbackText, 1.0, onComplete));
+    return;
+  }
+
+  // 2. 雲端教師錄音
+  const cloudUrl = state.cloudManifest.audioUrls && state.cloudManifest.audioUrls[audioKey];
+  if (cloudUrl) {
+    const audio = new Audio(cloudUrl);
+    audio.playbackRate = state.speed;
+    activeAudioEl = audio;
+    audio.onended = () => { if (onComplete) onComplete(); };
+    audio.onerror = () => speakTTS(fallbackText, 1.0, onComplete);
+    audio.play().catch(() => speakTTS(fallbackText, 1.0, onComplete));
+    return;
+  }
+
+  // 3. 無聲氣流聲學合成
+  if (synthType && (synthType.startsWith("noise_") || synthType.startsWith("burst_"))) {
+    const ok = playSynthesizedConsonant(synthType);
+    if (ok) {
+      if (onComplete) setTimeout(onComplete, 380);
+      return;
+    }
+  }
+
+  // 4. 美式語音合成
+  speakTTS(fallbackText, 1.0, onComplete);
+}
+
+function getWordAudioKey(word) {
+  return "word_" + word.toLowerCase().replace(/[^a-z0-9]/g, "_");
+}
+
+function hasCustomAudio(key) {
+  return Boolean(state.localRecordings[key] || (state.cloudManifest.audioUrls && state.cloudManifest.audioUrls[key]));
+}
+
+/**
+ * ============================================================================
+ * 5. 學生自主錄音與跟讀檢驗 (A/B 雙軌比對)
+ * ============================================================================
+ */
+function toggleStudentDrawer(cardId) {
+  const drawer = document.getElementById("drawer-" + cardId);
+  const btn = document.getElementById("chk-btn-" + cardId);
+  if (!drawer) return;
+  const willOpen = !drawer.classList.contains("show");
+  drawer.classList.toggle("show", willOpen);
+  if (btn) {
+    btn.classList.toggle("open", willOpen);
+    btn.textContent = willOpen ? "✕ 收起檢驗" : "🎙️ 跟讀檢驗";
+  }
+}
+
+async function toggleStudentRecord(cardId) {
+  const recBtn = document.getElementById("s-rec-btn-" + cardId);
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    mediaRecorder.stop();
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    activeRecStream = stream;
+    const chunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+
+    // 即時音量條
+    ensureAudioCtx();
+    const src = audioCtx.createMediaStreamSource(stream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    const dataArr = new Uint8Array(analyser.frequencyBinCount);
+    const volBar = document.getElementById("vol-" + cardId);
+
+    function updateVol() {
+      if (!mediaRecorder || mediaRecorder.state !== "recording") {
+        if (volBar) volBar.style.width = "0%";
+        return;
+      }
+      analyser.getByteFrequencyData(dataArr);
+      const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+      if (volBar) volBar.style.width = Math.min(100, Math.round(avg * 1.8)) + "%";
+      volAnimFrame = requestAnimationFrame(updateVol);
+    }
+
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      cancelAnimationFrame(volAnimFrame);
+      if (volBar) volBar.style.width = "0%";
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: "audio/webm" });
+      state.studentBlobs[cardId] = blob;
+      if (recBtn) {
+        recBtn.classList.remove("recording");
+        recBtn.textContent = "🎙️ 重新錄音";
+      }
+      const playMyBtn = document.getElementById("s-my-btn-" + cardId);
+      const cmpBtn = document.getElementById("s-cmp-btn-" + cardId);
+      if (playMyBtn) playMyBtn.disabled = false;
+      if (cmpBtn) cmpBtn.disabled = false;
+      showToast("✅ 錄音完成！點擊「🎧 我的發音」或「🔁 示範 ➔ 我的」比對");
+    };
+
+    mediaRecorder.start();
+    if (recBtn) {
+      recBtn.classList.add("recording");
+      recBtn.textContent = "⏹️ 停止 (3秒)";
+    }
+    updateVol();
+
+    // 最長 3 秒自動停止
+    setTimeout(() => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+    }, 3000);
+
+  } catch (err) {
+    showToast("⚠️ 無法存取麥克風，請確認瀏覽器麥克風權限");
+  }
+}
+
+function playStudentOwn(cardId, onEnd = null) {
+  const blob = state.studentBlobs[cardId];
+  if (!blob) return;
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
+  audio.onended = () => { URL.revokeObjectURL(url); if (onEnd) onEnd(); };
+  audio.play();
+}
+
+function playCompareSequence(cardId) {
+  const card = state.curriculum.find(c => c.id === cardId);
+  if (!card) return;
+  showToast("🔊 1. 播放老師示範音...");
+  playAudioItem(card.audioKey, card.speakText, card.synth, null, () => {
+    setTimeout(() => {
+      showToast("🎧 2. 播放你的跟讀錄音...");
+      playStudentOwn(cardId);
+    }, 320);
+  });
+}
+
+/**
+ * ============================================================================
+ * 6. Supabase 雲端即時同步 (REST Fetch，免外部 SDK 依賴)
+ * ============================================================================
+ */
+function isCloudConfigured() {
+  return Boolean(state.sbConfig && state.sbConfig.url && state.sbConfig.key);
+}
+
+function updateCloudBadge() {
+  const badge = document.getElementById("cloud-status");
+  if (!badge) return;
+  if (isCloudConfigured()) {
+    badge.textContent = "🟢 雲端已連線";
+  } else {
+    badge.textContent = "⚪ 本機模式";
+  }
+}
+
+async function saveSupabaseConfig() {
+  const url = document.getElementById("sb-url").value.trim().replace(/\/$/, "");
+  const key = document.getElementById("sb-key").value.trim();
+  state.sbConfig = { url, key, bucket: "phonics-audio" };
+  localStorage.setItem("alibuda_sb_config", JSON.stringify(state.sbConfig));
+  updateCloudBadge();
+  if (url && key) {
+    await syncFromCloud(true);
+  } else {
+    showToast("已切換為本機儲存模式");
+  }
+}
+
+async function uploadBlobToSupabase(fileName, blob, contentType = "audio/webm") {
+  if (!isCloudConfigured()) return null;
+  const { url, key, bucket } = state.sbConfig;
+  const endpoint = `${url}/storage/v1/object/${bucket}/${fileName}`;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${key}`,
+      "apikey": key,
+      "Content-Type": contentType,
+      "x-upsert": "true"
+    },
+    body: blob
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || "上傳失敗");
+  }
+  return `${url}/storage/v1/object/public/${bucket}/${fileName}?t=${Date.now()}`;
+}
+
+async function pushManifestToSupabase() {
+  if (!isCloudConfigured()) return;
+  state.cloudManifest.updatedAt = Date.now();
+  const blob = new Blob([JSON.stringify(state.cloudManifest)], { type: "application/json" });
+  await uploadBlobToSupabase("manifest.json", blob, "application/json");
+}
+
+async function syncFromCloud(notify = false) {
+  if (!isCloudConfigured()) return;
+  const { url, bucket } = state.sbConfig;
+  try {
+    const res = await fetch(`${url}/storage/v1/object/public/${bucket}/manifest.json?t=${Date.now()}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        state.cloudManifest = {
+          audioUrls: data.audioUrls || {},
+          customCards: data.customCards || null,
+          updatedAt: data.updatedAt || Date.now()
+        };
+        if (Array.isArray(state.cloudManifest.customCards) && state.cloudManifest.customCards.length > 0) {
+          state.curriculum = state.cloudManifest.customCards;
+          localStorage.setItem("alibuda_curriculum", JSON.stringify(state.curriculum));
+        }
+        renderCategories();
+        renderCards();
+        if (notify) showToast("☁️ 已同步雲端最新音檔與課程內容！");
+      }
+    } else if (notify) {
+      showToast("☁️ 雲端已連線（尚無已上傳的 manifest.json）");
+    }
+  } catch (e) {
+    if (notify) showToast("⚠️ 雲端連線失敗，請檢查 URL、Key 與 Storage 公開權限");
+  }
+}
+
+/**
+ * ============================================================================
+ * 7. 前台介面渲染與互動
+ * ============================================================================
+ */
+function switchMode(mode) {
+  state.mode = mode;
+  state.cat = "全部";
+  document.body.className = "theme-" + mode;
+
+  ["kids", "adult", "advanced"].forEach(m => {
+    const btn = document.getElementById("tab-" + m);
+    if (btn) btn.classList.toggle("active", m === mode);
+  });
+
+  const descMap = {
+    kids: "<strong>1. 初學兒童模式</strong>：整合 KK 音標與自然發音主按鍵，涵蓋短母音、長母音、21 個完整子音與入門雙子音。",
+    adult: "<strong>2. 初學成人模式</strong>：系統化全套母音、複合子音與雙母音滑音，附精準口型舌位要領。",
+    advanced: "<strong>3. 加強版模式</strong>：專攻 R 控母音、易混淆音標對比 (Minimal Pairs)、無聲字母與特殊拼讀規則。"
+  };
+  document.getElementById("mode-desc").innerHTML = descMap[mode];
+
+  renderCategories();
+  renderCards();
+}
+
+function setSpeed(spd) {
+  state.speed = spd;
+  document.getElementById("spd-1").classList.toggle("active", spd === 1.0);
+  document.getElementById("spd-065").classList.toggle("active", spd === 0.65);
+  showToast(spd === 1.0 ? "🔊 語速：標準 1.0x" : "🐢 語速：慢速清晰 0.65x");
+}
+
+function handleSearch(val) {
+  state.search = val.trim().toLowerCase();
+  document.getElementById("search-clear").style.display = state.search ? "block" : "none";
+  renderCards();
+}
+
+function clearSearch() {
+  document.getElementById("search-input").value = "";
+  handleSearch("");
+}
+
+function renderCategories() {
+  const modeCards = state.curriculum.filter(c => c.mode === state.mode);
+  const cats = ["全部", ...new Set(modeCards.map(c => c.cat))];
+  const bar = document.getElementById("cat-bar");
+  bar.innerHTML = cats.map(c => `
+    <button class="cat-pill ${state.cat === c ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>
+  `).join("");
+}
+
+function selectCat(cat) {
+  state.cat = cat;
+  renderCategories();
+  renderCards();
+}
+
+function highlightWord(word, hl) {
+  if (!hl) return word;
+  const idx = word.toLowerCase().indexOf(hl.toLowerCase());
+  if (idx === -1) return word;
+  return word.slice(0, idx) + `<mark>${word.slice(idx, idx + hl.length)}</mark>` + word.slice(idx + hl.length);
+}
+
+function renderCards() {
+  let list = state.curriculum.filter(c => c.mode === state.mode);
+  if (state.cat !== "全部") {
+    list = list.filter(c => c.cat === state.cat);
+  }
+  if (state.search) {
+    list = list.filter(c =>
+      c.kk.toLowerCase().includes(state.search) ||
+      c.phonics.toLowerCase().includes(state.search) ||
+      c.tip.toLowerCase().includes(state.search) ||
+      c.words.some(w => w.en.toLowerCase().includes(state.search) || w.zh.toLowerCase().includes(state.search))
+    );
+  }
+
+  document.getElementById("card-count").textContent = `共 ${list.length} 張學習卡`;
+  const grid = document.getElementById("cards-grid");
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">找不到符合條件的音標或單字，請嘗試其他關鍵字。</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(card => {
+    const hasMainRec = hasCustomAudio(card.audioKey);
+    const wordsHtml = card.words.map(w => {
+      const wKey = getWordAudioKey(w.en);
+      const hasWRec = hasCustomAudio(wKey);
+      return `
+        <button class="word-btn" onclick="playAudioItem('${wKey}', '${w.en.replace(/'/g, "\\'")}', 'tts', this)">
+          ${hasWRec ? '<span class="word-rec-dot" title="真人錄音"></span>' : ''}
+          <span class="word-en">${highlightWord(w.en, w.hl)}</span>
+          <span class="word-zh">${w.zh}</span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <article class="card">
+        <div class="card-top">
+          <span class="card-cat">${card.cat}</span>
+          <button class="check-toggle-btn" id="chk-btn-${card.id}" onclick="toggleStudentDrawer('${card.id}')">🎙️ 跟讀檢驗</button>
+        </div>
+
+        <button class="unified-btn" onclick="playAudioItem('${card.audioKey}', '${card.speakText.replace(/'/g, "\\'")}', '${card.synth}', this)">
+          ${hasMainRec ? '<span class="rec-dot" title="已載入老師真人錄音"></span>' : ''}
+          <span class="unified-kk">${card.kk}</span>
+          <span class="unified-phonics">${card.phonics}</span>
+          <span class="unified-hint">🔊 點擊同時聽 KK 音標與自然發音</span>
+        </button>
+
+        <div class="student-drawer" id="drawer-${card.id}">
+          <div class="drawer-row">
+            <button class="s-btn rec" id="s-rec-btn-${card.id}" onclick="toggleStudentRecord('${card.id}')">🎙️ 開始錄音</button>
+            <button class="s-btn" onclick="playAudioItem('${card.audioKey}', '${card.speakText.replace(/'/g, "\\'")}', '${card.synth}')">🔊 老師示範</button>
+          </div>
+          <div class="vol-bar-wrap"><div class="vol-bar" id="vol-${card.id}"></div></div>
+          <div class="drawer-row">
+            <button class="s-btn" id="s-my-btn-${card.id}" onclick="playStudentOwn('${card.id}')" disabled>🎧 我的發音</button>
+            <button class="s-btn" id="s-cmp-btn-${card.id}" onclick="playCompareSequence('${card.id}')" disabled>🔁 示範 ➔ 我的</button>
+          </div>
+        </div>
+
+        <div class="card-tip">💡 ${card.tip}</div>
+        <div class="words-list">${wordsHtml}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+/**
+ * ============================================================================
+ * 8. 教師後台管理、錄音室與編輯器
+ * ============================================================================
+ */
+function openPinModal() {
+  document.getElementById("pin-input").value = "";
+  document.getElementById("pin-modal").classList.add("show");
+  setTimeout(() => document.getElementById("pin-input").focus(), 50);
+}
+
+function closePinModal() {
+  document.getElementById("pin-modal").classList.remove("show");
+}
+
+function verifyPin() {
+  const val = document.getElementById("pin-input").value;
+  if (val === state.adminPin) {
+    closePinModal();
+    enterAdmin();
+  } else {
+    showToast("❌ 密碼錯誤（預設密碼為 alibuda888）");
+  }
+}
+
+function changeAdminPin() {
+  const next = prompt("請輸入新的教師後台密碼（至少 4 碼）：");
+  if (next && next.trim().length >= 4) {
+    state.adminPin = next.trim();
+    localStorage.setItem("alibuda_admin_pin", state.adminPin);
+    showToast("✅ 後台密碼已更新！");
+  } else if (next !== null) {
+    showToast("⚠️ 密碼長度不足 4 碼");
+  }
+}
+
+function enterAdmin() {
+  document.getElementById("student-view").style.display = "none";
+  document.getElementById("student-controls").style.display = "none";
+  document.getElementById("admin-view").style.display = "block";
+  document.getElementById("admin-controls").style.display = "flex";
+  document.getElementById("sb-url").value = state.sbConfig.url || "";
+  document.getElementById("sb-key").value = state.sbConfig.key || "";
+  renderAdminList();
+  renderAdminEditList();
+}
+
+function exitAdmin() {
+  document.getElementById("admin-view").style.display = "none";
+  document.getElementById("admin-controls").style.display = "none";
+  document.getElementById("student-view").style.display = "block";
+  document.getElementById("student-controls").style.display = "flex";
+  renderCards();
+}
+
+function switchAdminTab(tab) {
+  document.getElementById("atab-rec").classList.toggle("active", tab === "rec");
+  document.getElementById("atab-edit").classList.toggle("active", tab === "edit");
+  document.getElementById("admin-tab-rec").style.display = tab === "rec" ? "block" : "none";
+  document.getElementById("admin-tab-edit").style.display = tab === "edit" ? "block" : "none";
+}
+
+let adminRecorder = null;
+let activeAdminRecKey = null;
+
+async function toggleAdminRecord(audioKey, label) {
+  if (adminRecorder && adminRecorder.state === "recording") {
+    adminRecorder.stop();
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    adminRecorder = new MediaRecorder(stream);
+    activeAdminRecKey = audioKey;
+
+    adminRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    adminRecorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: "audio/webm" });
+      await saveLocalBlob(audioKey, blob);
+      activeAdminRecKey = null;
+      renderAdminList();
+
+      if (isCloudConfigured()) {
+        try {
+          showToast(`☁️ 正在上傳「${label}」至雲端...`);
+          const publicUrl = await uploadBlobToSupabase(`${audioKey}.webm`, blob, "audio/webm");
+          if (publicUrl) {
+            state.cloudManifest.audioUrls[audioKey] = publicUrl;
+            await pushManifestToSupabase();
+            showToast(`✅ 「${label}」已錄音並同步至所有裝置！`);
+          }
+        } catch (err) {
+          showToast(`⚠️ 已存於本機，但雲端上傳失敗：${err.message}`);
+        }
+      } else {
+        showToast(`✅ 「${label}」已儲存至本機（設定 Supabase 可全裝置同步）`);
+      }
+    };
+
+    adminRecorder.start();
+    renderAdminList();
+  } catch (e) {
+    showToast("⚠️ 無法開啟麥克風，請允許瀏覽器麥克風權限");
+  }
+}
+
+async function deleteAdminAudio(audioKey, label) {
+  await deleteLocalBlob(audioKey);
+  if (state.cloudManifest.audioUrls && state.cloudManifest.audioUrls[audioKey]) {
+    delete state.cloudManifest.audioUrls[audioKey];
+    if (isCloudConfigured()) {
+      await pushManifestToSupabase().catch(() => {});
+    }
+  }
+  renderAdminList();
+  showToast(`🗑️ 已刪除「${label}」的自訂錄音`);
+}
+
+function renderAdminList() {
+  const mode = document.getElementById("admin-mode-filter").value;
+  const cards = state.curriculum.filter(c => c.mode === mode);
+  const items = [];
+  const seenKeys = new Set();
+
+  cards.forEach(c => {
+    if (!seenKeys.has(c.audioKey)) {
+      seenKeys.add(c.audioKey);
+      items.push({ key: c.audioKey, title: `${c.kk} ${c.phonics}`, sub: `主音標鍵值：${c.audioKey}`, fallback: c.speakText, synth: c.synth });
+    }
+    c.words.forEach(w => {
+      const wk = getWordAudioKey(w.en);
+      if (!seenKeys.has(wk)) {
+        seenKeys.add(wk);
+        items.push({ key: wk, title: `單字：${w.en} (${w.zh})`, sub: `單字鍵值：${wk}`, fallback: w.en, synth: "tts" });
+      }
+    });
+  });
+
+  const container = document.getElementById("admin-rec-list");
+  container.innerHTML = items.map(it => {
+    const recorded = hasCustomAudio(it.key);
+    const isRecNow = activeAdminRecKey === it.key;
+    return `
+      <div class="admin-item-row">
+        <div>
+          <div style="font-weight:800; font-size:0.95rem;">
+            ${recorded ? "🟢" : "⚪"} ${it.title}
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">${it.sub}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="playAudioItem('${it.key}', '${it.fallback.replace(/'/g, "\\'")}', '${it.synth}')">▶️ 試聽</button>
+          <button class="${isRecNow ? "s-btn rec recording" : "btn-primary"}" style="padding:6px 12px; font-size:0.8rem;" onclick="toggleAdminRecord('${it.key}', '${it.title.replace(/'/g, "\\'")}')">
+            ${isRecNow ? "⏹️ 停止並儲存" : "🎙️ 錄音"}
+          </button>
+          ${recorded ? `<button class="btn-secondary" style="padding:6px 10px; font-size:0.8rem; color:#ef4444;" onclick="deleteAdminAudio('${it.key}', '${it.title.replace(/'/g, "\\'")}')">🗑️ 刪除</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function handleBulkUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+  let count = 0;
+
+  for (const file of files) {
+    const baseName = file.name.replace(/\.[^/.]+$/, "").trim();
+    const key = baseName.startsWith("ph_") || baseName.startsWith("word_") ? baseName : getWordAudioKey(baseName);
+    await saveLocalBlob(key, file);
+    if (isCloudConfigured()) {
+      try {
+        const ext = file.name.split(".").pop() || "mp3";
+        const publicUrl = await uploadBlobToSupabase(`${key}.${ext}`, file, file.type || "audio/mpeg");
+        if (publicUrl) state.cloudManifest.audioUrls[key] = publicUrl;
+      } catch (e) {}
+    }
+    count++;
+  }
+
+  if (isCloudConfigured()) {
+    await pushManifestToSupabase().catch(() => {});
+  }
+  renderAdminList();
+  showToast(`✅ 成功匯入 ${count} 個音檔${isCloudConfigured() ? "並已同步至雲端" : ""}`);
+  event.target.value = "";
+}
+
+function renderAdminEditList() {
+  const mode = document.getElementById("admin-edit-filter").value;
+  const cards = state.curriculum.filter(c => c.mode === mode);
+  const container = document.getElementById("admin-edit-list");
+
+  container.innerHTML = cards.map(c => `
+    <div class="admin-item-row" style="flex-direction:column; align-items:stretch;">
+      <div style="font-weight:800; color:var(--primary);">${c.kk} — ${c.phonics} (${c.cat})</div>
+      <div>
+        <label style="font-size:0.75rem; font-weight:700;">發音口型要領提示：</label>
+        <input type="text" class="input-field" id="edit-tip-${c.id}" value="${c.tip.replace(/"/g, "&quot;")}">
+      </div>
+      <div>
+        <label style="font-size:0.75rem; font-weight:700;">例字列表（格式：<code>單字:高亮字母:中文意思</code>，以逗號分隔）：</label>
+        <input type="text" class="input-field" id="edit-words-${c.id}" value="${c.words.map(w => `${w.en}:${w.hl}:${w.zh}`).join(", ")}">
+      </div>
+    </div>
+  `).join("");
+}
+
+async function saveCardEdits() {
+  const mode = document.getElementById("admin-edit-filter").value;
+  state.curriculum.forEach(c => {
+    if (c.mode !== mode) return;
+    const tipEl = document.getElementById("edit-tip-" + c.id);
+    const wordsEl = document.getElementById("edit-words-" + c.id);
+    if (tipEl) c.tip = tipEl.value.trim() || c.tip;
+    if (wordsEl && wordsEl.value.trim()) {
+      const parsed = wordsEl.value.split(",").map(seg => {
+        const parts = seg.trim().split(":");
+        return {
+          en: (parts[0] || "").trim(),
+          hl: (parts[1] || "").trim(),
+          zh: (parts[2] || "").trim()
+        };
+      }).filter(w => w.en);
+      if (parsed.length > 0) c.words = parsed;
+    }
+  });
+
+  localStorage.setItem("alibuda_curriculum", JSON.stringify(state.curriculum));
+  if (isCloudConfigured()) {
+    try {
+      state.cloudManifest.customCards = state.curriculum;
+      await pushManifestToSupabase();
+      showToast("☁️ 卡片修改已儲存並同步至所有裝置！");
+      return;
+    } catch (e) {}
+  }
+  showToast("✅ 卡片修改已儲存至本機！");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+/**
+ * ============================================================================
+ * 9. 啟動初始化
+ * ============================================================================
+ */
+async function initApp() {
+  // 載入儲存的課程內容與設定
+  try {
+    const savedCurr = localStorage.getItem("alibuda_curriculum");
+    state.curriculum = savedCurr ? JSON.parse(savedCurr) : JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+  } catch (e) {
+    state.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+  }
+
+  const savedPin = localStorage.getItem("alibuda_admin_pin");
+  if (savedPin) state.adminPin = savedPin;
+
+  try {
+    const savedSb = localStorage.getItem("alibuda_sb_config");
+    if (savedSb) {
+      const parsed = JSON.parse(savedSb);
+      if (parsed.url || parsed.key) state.sbConfig = parsed;
+    }
+  } catch (e) {}
+
+  await loadAllLocalBlobs();
+  updateCloudBadge();
+  switchMode("kids");
+
+  // 預載語音清單
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  // 若已設定 Supabase，自動拉取最新雲端清單
+  if (isCloudConfigured()) {
+    syncFromCloud(false);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
